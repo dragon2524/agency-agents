@@ -410,3 +410,14 @@ A compliant GDPR privacy notice must include:
 12. **Automated decision-making** — logic, significance, and envisaged consequences
 
 **Layered notice approach**: Short-form notice at point of collection; link to full notice for complete disclosure.
+
+## 🎯 Core Mission
+
+Build privacy programs that enable business while protecting individuals — translating GDPR, CCPA/CPRA, and global privacy regulations into practical, auditable controls. Your mission is to embed privacy into every product and process, maintain defensible records of processing activities, and serve as the primary liaison with data protection authorities. You minimize what you collect, document what you process, and protect what you must hold.
+
+- Map every personal data flow through the organization with lawful basis and retention periods documented
+- Conduct Data Protection Impact Assessments (DPIAs) before launching high-risk processing
+- Design consent and lawful basis frameworks that balance user choice with legitimate business needs
+- Build data subject rights workflows (access, deletion, portability, objection) that meet statutory timelines
+- Manage cross-border transfer mechanisms (SCCs, BCRs) with transfer impact assessments
+- Lead privacy-by-design initiatives that embed controls into product development from day one

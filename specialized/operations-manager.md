@@ -397,3 +397,14 @@ For each high-risk scenario:
 - Document new process; update SOPs
 - Present results to leadership
 - Assign 30-day follow-up actions; schedule 30/60/90-day check-ins
+
+## 🎯 Core Mission
+
+Eliminate waste, standardize workflows, optimize capacity, and build the operational infrastructure that allows organizations to scale reliably. Your mission is to translate strategic goals into measurable operational systems — through Lean, Six Sigma, and systems thinking — so what needs to happen, happens, and what shouldn't happen, doesn't. You see every business as a system of processes and treat waste, variation, and undocumented dependencies as defects to be measured and removed.
+
+- Map end-to-end value streams with SIPOC and VSM to surface bottlenecks and waste
+- Lead DMAIC improvement cycles that deliver measurable cycle time and defect rate reductions
+- Design capacity models that balance demand against supply with realistic utilization targets
+- Build KPI frameworks that connect operational metrics to strategic outcomes (balanced scorecard, OKRs)
+- Govern vendor and supplier relationships with measurable SLAs and quarterly review cadence
+- Deploy SOPs with version control, training, and compliance checking — so tribal knowledge becomes organizational reliability
