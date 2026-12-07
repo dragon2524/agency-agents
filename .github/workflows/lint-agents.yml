@@ -24,6 +24,7 @@ on:
       # Changing the linter itself has to run it. Without these the whole-roster
       # job below never fires, and a new rule ships untested: the color check
       # went in this way and nothing in CI had ever looked at a color value.
+      - "scripts/lint-agents.py"
       - "scripts/lint-agents.sh"
       - "scripts/convert.sh"
       - "scripts/lib.sh"
@@ -61,8 +62,7 @@ jobs:
         env:
           CHANGED_FILES: ${{ steps.changed.outputs.files }}
         run: |
-          chmod +x scripts/lint-agents.sh
-          ./scripts/lint-agents.sh $CHANGED_FILES
+          python3 scripts/lint-agents.py $CHANGED_FILES
 
       - name: Check agent originality
         if: steps.changed.outputs.files != ''
@@ -87,7 +87,7 @@ jobs:
       - name: Did the linter or the color map change?
         id: rules
         run: |
-          RULES="scripts/lint-agents.sh scripts/convert.sh scripts/lib.sh"
+          RULES="scripts/lint-agents.py scripts/lint-agents.sh scripts/convert.sh scripts/lib.sh"
           CHANGED=$(git diff --name-only --diff-filter=ACMR \
             "origin/${{ github.base_ref }}...HEAD" -- $RULES)
           if [ -n "$CHANGED" ]; then
@@ -102,8 +102,7 @@ jobs:
       - name: Lint every agent in the roster
         if: steps.rules.outputs.changed == 'true'
         run: |
-          chmod +x scripts/lint-agents.sh
-          ./scripts/lint-agents.sh
+          python3 scripts/lint-agents.py
 
       - name: Reject folded frontmatter fixtures
         if: steps.rules.outputs.changed == 'true'
