@@ -18,8 +18,10 @@ supported agentic coding tools.
 - **[Qwen Code](#qwen-code)** — project-scoped `.md` SubAgents in `.qwen/agents/`
 - **[Codex](#codex)** — `.toml` custom agents in `codex/`
 - **[Mistral Vibe](vibe/README.md)** — `.toml` agents + prompt files generated in `vibe/`
-- **Osaurus** -- `SKILL.md` skills generated in `osaurus/`
+- **Osaurus** -- `SKILL.md` skills generated in `osaurus/` at install time (not committed)
 - **[Hermes](hermes/README.md)** -- lazy-router plugin generated in `hermes/`
+- **[DeepSeek Harness](#deepseek-harness)** — `SKILL.md` skills generated in `dsh/`
+- **[ZCode](#zcode)** — `.md` agent files generated in `zcode/`
 
 ## Quick Install
 
@@ -264,3 +266,54 @@ directly, run the converter before installing from a fresh clone:
 ```
 
 See [codex/README.md](codex/README.md) for details.
+
+---
+
+## Mistral Vibe
+
+Each agent becomes two files: a TOML agent config and a Markdown prompt,
+installed to `~/.vibe/agents/<slug>.toml` and `~/.vibe/prompts/<slug>.md`.
+
+```bash
+./scripts/convert.sh --tool vibe
+./scripts/install.sh --tool vibe
+
+# Override the destination root
+VIBE_HOME=~/.config/vibe ./scripts/install.sh --tool vibe
+```
+
+See [vibe/README.md](vibe/README.md) for details.
+
+---
+
+## DeepSeek Harness
+
+Each agent becomes a `SKILL.md` skill in `${DSH_HOME:-$HOME/.dsh}/skills/agency-<slug>/`.
+Skills are discovered live, so no restart is needed after installing.
+
+```bash
+./scripts/convert.sh --tool dsh
+./scripts/install.sh --tool dsh
+
+# Project-scoped install from your project root
+DSH_SKILLS_DIR=.dsh/skills ./scripts/install.sh --tool dsh
+```
+
+See [dsh/README.md](dsh/README.md) for details.
+
+---
+
+## ZCode
+
+Each agent becomes a standalone Markdown agent file that ZCode discovers from
+its agents directory, `~/.zcode/agents/<slug>.md` by default.
+
+```bash
+./scripts/convert.sh --tool zcode
+./scripts/install.sh --tool zcode
+
+# Project-scoped install
+ZCODE_AGENTS_DIR=.zcode/agents ./scripts/install.sh --tool zcode
+```
+
+See [zcode/README.md](zcode/README.md) for details.

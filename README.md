@@ -66,7 +66,7 @@ Each agent file contains:
 
 Browse the agents below and copy/adapt the ones you need!
 
-### Option 4: Use with Other Tools (GitHub Copilot, Antigravity, Gemini CLI, OpenCode, OpenClaw, Cursor, Aider, Windsurf, Kimi Code, Codex, Osaurus, Hermes, Mistral Vibe, DeepSeek Harness)
+### Option 4: Use with Other Tools (GitHub Copilot, Antigravity, Gemini CLI, OpenCode, OpenClaw, Cursor, Aider, Windsurf, Qwen Code, Kimi Code, Codex, Osaurus, Hermes, Mistral Vibe, DeepSeek Harness, ZCode)
 
 ```bash
 # Step 1 -- generate integration files for all supported tools
@@ -90,6 +90,8 @@ Browse the agents below and copy/adapt the ones you need!
 ./scripts/install.sh --tool hermes
 ./scripts/install.sh --tool vibe
 ./scripts/install.sh --tool dsh
+./scripts/install.sh --tool qwen
+./scripts/install.sh --tool zcode
 ```
 
 **Install only the teams you need** (not everyone wants every division):
@@ -236,7 +238,7 @@ Turning pipeline into revenue through craft, not CRM busywork.
 | 📊 [Pipeline Analyst](sales/sales-pipeline-analyst.md) | Forecasting, pipeline health, deal velocity, RevOps | Pipeline reviews, forecast accuracy, revenue operations |
 | 🗺️ [Account Strategist](sales/sales-account-strategist.md) | Land-and-expand, QBRs, stakeholder mapping | Post-sale expansion, account planning, NRR growth |
 | 🏋️ [Sales Coach](sales/sales-coach.md) | Rep development, call coaching, pipeline review facilitation | Making every rep and every deal better through structured coaching |
-| 🎯 [Sales Outreach](specialized/sales-outreach.md) | Cold prospecting, multi-touch cadences, objection handling, proposals | Top-of-funnel B2B outreach — from cold email to booked discovery call |
+| 🎯 [Sales Outreach](sales/sales-outreach.md) | Cold prospecting, multi-touch cadences, objection handling, proposals | Top-of-funnel B2B outreach — from cold email to booked discovery call |
 | 🧲 [Offer & Lead Gen Strategist](sales/sales-offer-lead-gen-strategist.md) | Offers & lead magnets | Top-of-funnel offer construction and lead gen |
 
 ### 📢 Marketing Division
@@ -726,7 +728,7 @@ Each agent is designed with:
 
 ## 📊 Stats
 
-- 🎭 **230+ Specialized Agents** across every division
+- 🎭 **280+ Specialized Agents** across every division
 - 📝 **10,000+ lines** of personality, process, and code examples
 - ⏱️ **Months of iteration** from real-world usage
 - 🌟 **Battle-tested** in production environments
@@ -755,6 +757,8 @@ The Agency works natively with Claude Code, and ships conversion + install scrip
 - **Osaurus** -- `SKILL.md` skills -> `~/.osaurus/skills/`
 - **[Hermes](integrations/hermes/README.md)** -- lazy-router plugin -> `~/.hermes/plugins/`
 - **[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)** — `SKILL.md` skills → `~/.dsh/skills/` (user) or `.dsh/skills/` (project)
+- **[Mistral Vibe](integrations/vibe/README.md)** — TOML agent config + prompt file → `~/.vibe/agents/` + `~/.vibe/prompts/`
+- **[ZCode](https://z.ai)** — `.md` agent files → `~/.zcode/agents/` (user) or `.zcode/agents/` (project)
 
 ---
 
@@ -1091,6 +1095,45 @@ Activate in DeepSeek Harness — user- and model-invocable by default:
 See [integrations/dsh/README.md](integrations/dsh/README.md) for details.
 </details>
 
+<details>
+<summary><strong>Mistral Vibe</strong></summary>
+
+Each agent becomes a TOML agent config plus a Markdown prompt file, installed
+to `~/.vibe/agents/<slug>.toml` and `~/.vibe/prompts/<slug>.md`.
+
+```bash
+./scripts/convert.sh --tool vibe
+./scripts/install.sh --tool vibe
+```
+
+Custom home:
+```bash
+VIBE_HOME=~/.config/vibe ./scripts/install.sh --tool vibe
+```
+
+See [integrations/vibe/README.md](integrations/vibe/README.md) for details.
+</details>
+
+<details>
+<summary><strong>ZCode</strong></summary>
+
+Each agent becomes a standalone Markdown agent file (`name` / `description`
+frontmatter) that ZCode discovers from its agents directory. The default
+destination is `~/.zcode/agents/<slug>.md`.
+
+```bash
+./scripts/convert.sh --tool zcode
+./scripts/install.sh --tool zcode
+```
+
+Project-scoped install (run from your project root):
+```bash
+ZCODE_AGENTS_DIR=.zcode/agents ./scripts/install.sh --tool zcode
+```
+
+See [integrations/zcode/README.md](integrations/zcode/README.md) for details.
+</details>
+
 ---
 
 ### Regenerating After Changes
@@ -1110,7 +1153,7 @@ When you add new agents or edit existing ones, regenerate all integration files:
 
 - [ ] Interactive agent selector web tool
 - [x] Multi-agent workflow examples -- see [examples/](examples/)
-- [x] Multi-tool integration scripts (Claude Code, GitHub Copilot, Antigravity, Gemini CLI, OpenCode, OpenClaw, Cursor, Aider, Windsurf, Qwen Code, Kimi Code, Codex, Osaurus, Hermes)
+- [x] Multi-tool integration scripts (Claude Code, GitHub Copilot, Antigravity, Gemini CLI, OpenCode, OpenClaw, Cursor, Aider, Windsurf, Qwen Code, Kimi Code, Codex, Osaurus, Hermes, Mistral Vibe, DeepSeek Harness, ZCode)
 - [ ] Video tutorials on agent design
 - [ ] Community agent marketplace
 - [ ] Agent "personality quiz" for project matching
@@ -1146,7 +1189,7 @@ MIT License - Use freely, commercially or personally. Attribution appreciated bu
 
 ## 🙏 Acknowledgments
 
-What started as a Reddit thread about AI agent specialization has grown into something remarkable — **230+ agents across every division**, supported by a community of contributors from around the world. Every agent in this repo exists because someone cared enough to write it, test it, and share it.
+What started as a Reddit thread about AI agent specialization has grown into something remarkable — **280+ agents across every division**, supported by a community of contributors from around the world. Every agent in this repo exists because someone cared enough to write it, test it, and share it.
 
 To everyone who has opened a PR, filed an issue, started a Discussion, or simply tried an agent and told us what worked — thank you. You're the reason The Agency keeps getting better.
 

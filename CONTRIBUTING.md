@@ -86,7 +86,10 @@ Found a problem? Let us know:
 
 ### Agent File Structure
 
-Every agent should follow this structure:
+The frontmatter below is required. The body sections are the recommended
+skeleton: `scripts/lint-agents.sh` enforces `name`, `description`, and `color`
+as errors and warns when `Identity`, `Core Mission`, or `Critical Rules` is
+missing, so an agent without them still lints but does not match the template.
 
 ```markdown
 ---
@@ -183,6 +186,10 @@ No special formatting is required — just keep persona-related sections
 sections (mission, deliverables, workflow, metrics). The `convert.sh`
 script uses these section headers to automatically split agents into
 tool-specific formats.
+
+These groupings are a convention, not a gate: `scripts/lint-agents.sh` reports
+a missing persona or operational section as a warning, never an error, so a
+contribution is never blocked on prose structure.
 
 ### Agent Design Principles
 
