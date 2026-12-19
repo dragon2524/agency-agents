@@ -105,8 +105,11 @@ if [[ -f "$WF" ]]; then
   if [[ ${#changed_paths[@]} -eq 0 ]]; then
     fail "$WF has no changed-agent git diff pathspecs"
   else
+    # Recurse: a division may nest agents one level deep (game-development/
+    # unity/, godot/, …). Listing only "$div/*.md" made the expected set blind
+    # to those files, so a workflow that dropped the recursive glob still passed.
     expected_agents="$(while IFS= read -r div; do
-      git ls-files -- "$div/*.md"
+      git ls-files -- "$div" | awk '/\.md$/'
     done < <(canonical) | sort -u)"
     selected_agents="$(git ls-files -- "${changed_paths[@]}" | sort -u)"
     missed_agents="$(comm -23 <(printf '%s\n' "$expected_agents") <(printf '%s\n' "$selected_agents"))"
@@ -146,6 +149,64 @@ while IFS= read -r div; do
     fail "division '$div' has no agent files (.md with '---' frontmatter) — not a real division"
   fi
 done < <(canonical)
+
+# --- README catalog consistency ---------------------------------------------
+# README.md's roster tables are user-facing documentation, but nothing else
+# validated them: an agent could be filed under the wrong division — or dropped
+# from the catalog — with every other check green (specialized/sales-outreach.md
+# was listed in the Sales table before this existed). Every tracked agent must
+# be linked exactly once, and each link must sit under the heading of the
+# division that owns the file. Headings are "<emoji> <Label> Division"; the
+# label kebab-cases to the directory name for all 18 divisions.
+README="README.md"
+if [[ -f "$README" ]]; then
+  readme_rows="$(awk '
+    /^### / {
+      h = $0
+      sub(/^###[[:space:]]+/, "", h)
+      if (h ~ /Division[[:space:]]*$/) {
+        sub(/[[:space:]]*Division[[:space:]]*$/, "", h)
+        gsub(/[^A-Za-z0-9 -]/, "", h)
+        sub(/^[ -]+/, "", h); sub(/[ -]+$/, "", h)
+        gsub(/ +/, "-", h)
+        sec = tolower(h)
+      } else {
+        sec = ""
+      }
+      next
+    }
+    {
+      line = $0
+      while (match(line, /\]\([a-z0-9-]+\/[A-Za-z0-9._\/-]+\.md\)/)) {
+        print sec "\t" substr(line, RSTART + 2, RLENGTH - 3)
+        line = substr(line, RSTART + RLENGTH)
+      }
+    }
+  ' "$README")"
+
+  listed_paths="$(printf '%s\n' "$readme_rows" | cut -f2 | grep -E '\.md$' || true)"
+
+  while IFS=$'\t' read -r sec path; do
+    [[ -n "$path" ]] || continue
+    div="${path%%/*}"
+    case " ${NON_DIVISION_DIRS[*]} " in *" $div "*) continue ;; esac
+    [[ -f "$path" ]] || fail "$README links to missing agent file '$path'"
+    if [[ -n "$sec" && "$sec" != "$div" ]]; then
+      fail "$README lists '$path' under the '$sec' division, but the file lives in '$div/'"
+    fi
+  done < <(printf '%s\n' "$readme_rows")
+
+  while IFS= read -r f; do
+    n="$(grep -cxF "$f" <<<"$listed_paths" || true)"
+    case "$n" in
+      1) ;;
+      0) fail "$README does not list agent file '$f'" ;;
+      *) fail "$README lists agent file '$f' $n times (expected once)" ;;
+    esac
+  done < <(while IFS= read -r div; do git ls-files -- "$div" | awk '/\.md$/'; done < <(canonical) | sort -u)
+else
+  fail "$README not found"
+fi
 
 # --- result ----------------------------------------------------------------
 
